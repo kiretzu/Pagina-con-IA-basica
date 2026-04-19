@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Textos con IA</title>
+  <!-- Enlace a la hoja de estilos -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO DEL SITIO ===== -->
+  <header class="site-header">
+    <div class="container">
+      <h1>✨ Generador de Textos con IA</h1>
+      <p class="tagline">Escribe cualquier tema y la IA generará contenido por ti</p>
+    </div>
+  </header>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="container main-content">
+
+    <!-- Sección del formulario de entrada -->
+    <section class="card input-section" aria-label="Configuración de generación">
+      <h2>📝 ¿Sobre qué quieres leer?</h2>
+
+      <!-- Campo para ingresar el tema -->
+      <div class="form-group">
+        <label for="topic">Tema o pregunta:</label>
+        <input
+          type="text"
+          id="topic"
+          placeholder="Ej: La historia del café en Colombia, Los agujeros negros, Recetas veganas..."
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Selector del tipo de contenido -->
+      <div class="form-group">
+        <label for="contentType">Tipo de contenido:</label>
+        <select id="contentType">
+          <option value="articulo">Artículo informativo</option>
+          <option value="resumen">Resumen corto</option>
+          <option value="historia">Historia o relato</option>
+          <option value="lista">Lista de puntos clave</option>
+          <option value="blog">Entrada de blog</option>
+        </select>
+      </div>
+
+      <!-- Selector de longitud -->
+      <div class="form-group">
+        <label for="length">Longitud aproximada:</label>
+        <select id="length">
+          <option value="corto">Corto (~150 palabras)</option>
+          <option value="medio" selected>Medio (~300 palabras)</option>
+          <option value="largo">Largo (~500 palabras)</option>
+        </select>
+      </div>
+
+      <!-- Botón para generar -->
+      <button id="generateBtn" class="btn-primary">
+        🚀 Generar texto
+      </button>
+      <button id="consultaBtn" class="btn-primary">
+        consultar algo relevante
+      </button>
+    </section>
+
+    <!-- Sección que muestra el resultado -->
+    <section class="card result-section" aria-label="Resultado generado">
+      <div class="result-header">
+        <h2>📄 Resultado</h2>
+        <!-- Botón copiar, oculto hasta que haya resultado -->
+        <button id="copyBtn" class="btn-secondary hidden" title="Copiar texto">
+          📋 Copiar
+        </button>
+      </div>
+
+      <!-- Estado de carga (spinner) -->
+      <div id="loader" class="loader hidden" aria-live="polite">
+        <div class="spinner"></div>
+        <p>Generando contenido con IA...</p>
+      </div>
+
+      <!-- Área donde se muestra el texto generado -->
+      <div id="result" class="result-text" aria-live="polite">
+        <p class="placeholder-text">El texto generado aparecerá aquí...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Impulsado por <strong>Google Gemini API</strong> · Tier gratuito</p>
+      <p class="footer-note">Los textos son generados por IA y pueden contener imprecisiones.</p>
+    </div>
+  </footer>
+
+  <!-- Enlace al script principal (al final del body para mejor rendimiento) -->
+  <script src="app.js"></script>
+
+</body>
+</html>
