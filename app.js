@@ -5,7 +5,7 @@
 // ============================================================
 
 // 🔑 REEMPLAZA este valor con tu API Key de Groq (empieza con gsk_...)
-const API_KEY = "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";
+const API_KEY = "";
 
 // Endpoint de Groq — compatible con el estándar OpenAI
 const API_URL = "https://api.groq.com/openai/v1/chat/completions";
